@@ -9,7 +9,7 @@ pub enum LineKind {
     PlainText,
 }
 
-/// Classify one NDJSON / text line according to the v6 spec (section 2.5).
+/// Classify one NDJSON / text line for rendering and validation.
 pub fn classify_line(line: &str) -> LineKind {
     if line.is_empty() {
         return LineKind::Empty;

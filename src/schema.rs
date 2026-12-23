@@ -945,7 +945,7 @@ pub fn is_newer_than_tool(version: &str) -> bool {
 
 /// True when the object can be drawn as its declared type.
 /// Unknown fields are ignored. A failed summary missing cause/next_action is
-/// still drawn, matching the design mockup; other schema violations stay raw.
+/// still drawn; other schema violations stay raw.
 pub fn is_renderable(value: &Value) -> bool {
     let issues = validate_event(value, None, "stdout", "", false);
     is_renderable_with_issues(value, &issues)
