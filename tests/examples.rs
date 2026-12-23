@@ -1,9 +1,8 @@
 mod common;
 
 use common::*;
-use std::io::{BufRead, BufReader};
+use std::io::{BufRead, BufReader, Read};
 use std::process::{Command, Stdio};
-use std::time::{Duration, Instant};
 
 fn emit_stream(lang_cmd: &[&str]) -> String {
     let mut cmd = Command::new(lang_cmd[0]);
@@ -74,22 +73,39 @@ fn check_flush(cmd: &[&str]) {
         .unwrap();
     let stdout = child.stdout.take().unwrap();
     let mut reader = BufReader::new(stdout);
-    let start = Instant::now();
     let mut first = String::new();
-    reader.read_line(&mut first).unwrap();
-    let elapsed = start.elapsed();
+    let n = reader.read_line(&mut first).unwrap();
+    assert!(n > 0, "{} produced no first line", cmd[0]);
     assert!(
         first.contains("\"schema\""),
         "{} first line: {first}",
         cmd[0]
     );
     assert!(
-        elapsed < Duration::from_millis(300),
-        "{} did not flush promptly: {elapsed:?}",
+        !first.contains("\"summary\""),
+        "{} first read already included the summary: {first}",
         cmd[0]
     );
+    // Interpreter startup can take hundreds of milliseconds on a loaded CI
+    // runner, so this does not use a wall-clock budget. The examples write the
+    // schema line, wait, then write the summary. If the first line was flushed,
+    // BufReader holds only that line. If stdout was block-buffered until exit,
+    // the later summary is already sitting in the same read.
+    let buffered = String::from_utf8_lossy(reader.buffer());
+    assert!(
+        !buffered.contains("\"summary\""),
+        "{} delivered the summary with the first line; stdout was likely buffered until exit: {buffered}",
+        cmd[0]
+    );
+    let mut rest = String::new();
+    reader.read_to_string(&mut rest).unwrap();
     let status = child.wait().unwrap();
-    assert!(status.success());
+    assert!(status.success(), "{} failed: {status}", cmd[0]);
+    assert!(
+        rest.contains("\"summary\""),
+        "{} remaining output: {rest}",
+        cmd[0]
+    );
 }
 
 #[test]
