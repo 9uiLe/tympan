@@ -1,5 +1,4 @@
-//! Lightweight argv parser. Help and usage errors are intentionally short;
-//! the accepted commands, options, and exit codes match the previous CLI.
+//! Lightweight argv parser. Help and usage errors are intentionally short.
 
 use std::path::PathBuf;
 
