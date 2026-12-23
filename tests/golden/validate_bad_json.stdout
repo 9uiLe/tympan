@@ -1,0 +1,71 @@
+{
+  "type": "validation_result",
+  "version": "0.1",
+  "valid": false,
+  "schema_version": null,
+  "lines": 6,
+  "errors": [
+    {
+      "line": 1,
+      "stream": "stdout",
+      "code": "missing_schema",
+      "message": "先頭に schema イベントがありません",
+      "fix": "最初の行に {\"type\":\"schema\",\"version\":\"0.1\"} を出してください",
+      "raw": "{\"type\":\"section\",\"title\":\"ビルド\"}"
+    },
+    {
+      "line": 2,
+      "stream": "stdout",
+      "code": "missing_required",
+      "path": "/message",
+      "message": "status に必須の message がありません",
+      "fix": "\"message\" に文字列を追加してください",
+      "raw": "{\"type\":\"status\",\"level\":\"success\"}"
+    },
+    {
+      "line": 3,
+      "stream": "stdout",
+      "code": "missing_required",
+      "path": "/id",
+      "message": "step に必須の id がありません",
+      "fix": "\"id\" に文字列を追加してください",
+      "raw": "{\"type\":\"step\",\"state\":\"start\",\"message\":\"コンパイル中\"}"
+    },
+    {
+      "line": 4,
+      "stream": "stdout",
+      "code": "plain_text",
+      "message": "JSON ではない行があります",
+      "fix": "そのまま見せたいテキストは {\"type\":\"text\",\"text\":\"...\"} として出してください",
+      "raw": "warning: deprecated option used"
+    },
+    {
+      "line": 5,
+      "stream": "stdout",
+      "code": "invalid_enum",
+      "path": "/level",
+      "message": "level の値 \"ok\" は許されていません",
+      "fix": "level は info / success / warn / error / debug のいずれかにしてください",
+      "raw": "{\"type\":\"status\",\"level\":\"ok\",\"message\":\"完了\"}"
+    },
+    {
+      "line": 6,
+      "stream": "stdout",
+      "code": "missing_required",
+      "path": "/cause",
+      "message": "summary に必須の cause がありません",
+      "fix": "\"cause\" に文字列を追加してください",
+      "raw": "{\"type\":\"summary\",\"status\":\"failed\",\"message\":\"失敗しました\"}"
+    },
+    {
+      "line": 6,
+      "stream": "stdout",
+      "code": "missing_required",
+      "path": "/next_action",
+      "message": "summary に必須の next_action がありません",
+      "fix": "\"next_action\" に文字列を追加してください",
+      "raw": "{\"type\":\"summary\",\"status\":\"failed\",\"message\":\"失敗しました\"}"
+    }
+  ],
+  "warnings": []
+}

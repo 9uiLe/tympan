@@ -1,0 +1,55 @@
+{
+  "binary_size": 995024,
+  "help": {
+    "repeats": 40,
+    "time_s_median": 0.0,
+    "time_s_min": 0.0,
+    "time_s_mean": 0.0,
+    "rss_kb_median": 2788.0,
+    "rss_kb_max": 2848
+  },
+  "render_short": {
+    "repeats": 30,
+    "time_s_median": 0.0,
+    "time_s_min": 0.0,
+    "time_s_mean": 0.0,
+    "rss_kb_median": 2794.0,
+    "rss_kb_max": 2872
+  },
+  "render_large": {
+    "repeats": 5,
+    "time_s_median": 0.12,
+    "time_s_min": 0.12,
+    "time_s_mean": 0.12,
+    "rss_kb_median": 2788,
+    "rss_kb_max": 2848
+  },
+  "validate_large": {
+    "repeats": 5,
+    "time_s_median": 0.05,
+    "time_s_min": 0.04,
+    "time_s_mean": 0.048,
+    "rss_kb_median": 19184,
+    "rss_kb_max": 19204
+  },
+  "large_lines": 99999,
+  "large_bytes": 6588781,
+  "render_large_lines_per_s": 833325.0,
+  "validate_large_lines_per_s": 1999980.0,
+  "help_highres_ms": {
+    "median": 0.6507929997496831,
+    "min": 0.6138010003269301,
+    "p95": 0.7672209999327606
+  },
+  "render_short_highres_ms": {
+    "median": 0.6234285001482931,
+    "min": 0.580347000322945,
+    "p95": 0.7418410000354925
+  },
+  "help_rss_kb": 2812,
+  "render_large_rss_kb": 2824,
+  "validate_large_rss_kb": 19160,
+  "direct_deps": 5,
+  "normal_crates": 31,
+  "all_crates_incl_dev": 94
+}

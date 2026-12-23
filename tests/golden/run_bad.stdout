@@ -1,0 +1,8 @@
+==> ビルド
+{"type":"status","level":"success"}
+{"type":"step","state":"start","message":"コンパイル中"}
+warning: deprecated option used
+{"type":"status","level":"ok","message":"完了"}
+
+────────────────────
+✗ 失敗しました

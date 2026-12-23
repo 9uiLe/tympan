@@ -1,0 +1,6 @@
+{"type":"section","title":"ビルド"}
+{"type":"status","level":"success"}
+{"type":"step","state":"start","message":"コンパイル中"}
+warning: deprecated option used
+{"type":"status","level":"ok","message":"完了"}
+{"type":"summary","status":"failed","message":"失敗しました"}

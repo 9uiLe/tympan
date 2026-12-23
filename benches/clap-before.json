@@ -1,0 +1,9 @@
+{
+  "commit": "73496ed",
+  "binary_size": 995360,
+  "help_highres_ms_median": 0.605,
+  "render_short_highres_ms_median": 0.696,
+  "direct_deps": 5,
+  "normal_crates_incl_tympan": 25,
+  "all_crates_incl_dev_and_tympan": 88
+}

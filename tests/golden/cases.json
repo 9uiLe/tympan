@@ -1,0 +1,20 @@
+[
+  "help",
+  "plain",
+  "ascii",
+  "verbose_plain",
+  "rich_color",
+  "nocolor_rich",
+  "plain_color_never",
+  "validate_ok_json",
+  "validate_bad_json",
+  "validate_bad_text",
+  "validate_usage",
+  "validate_missing",
+  "text",
+  "text_source",
+  "run_bad",
+  "run_ok",
+  "run_fail7",
+  "plain_warnings_json"
+]

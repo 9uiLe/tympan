@@ -1,0 +1,9 @@
+{
+  "type": "validation_result",
+  "version": "0.1",
+  "valid": true,
+  "schema_version": "0.1",
+  "lines": 17,
+  "errors": [],
+  "warnings": []
+}

@@ -1,0 +1,9 @@
+{
+  "note": "Same-VM remeasurement after removing clap.",
+  "binary_size": 671376,
+  "help_highres_ms_median": 0.518,
+  "render_short_highres_ms_median": 0.539,
+  "direct_deps": 4,
+  "normal_crates_incl_tympan": 18,
+  "all_crates_incl_dev_and_tympan": 81
+}

@@ -1,0 +1,21 @@
+tympan — ターミナル出力を統一するデザインハーネス
+
+使い方:
+  tympan [オプション]                  パイプした NDJSON を描画する
+  tympan [オプション] run [runオプション] -- コマンド [引数...]
+  tympan [オプション] validate --exit-code 終了コード [ファイル]
+  tympan [オプション] text [--source stdout|stderr]
+
+コマンド:
+  run       コマンドを子プロセスとして起動し、イベントを描画する
+  validate  保存した NDJSON をスキーマと出力全体の規則で検証する
+  text      標準入力の各行を text イベントに包む
+
+オプション:
+  --mode rich|plain|ascii      表示モード
+  --color auto|always|never    色の付け方 (既定: auto)
+  -v, --verbose                debug イベントを表示する
+  --warnings text|json         警告の形式 (既定: text)
+  --progress-lines             plain でも progress を一定間隔で出す
+  -h, --help                   ヘルプを表示する
+  -V, --version                バージョンを表示する

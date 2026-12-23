@@ -1,0 +1,8 @@
+{"type":"output_warning","version":"0.1","line":1,"stream":"stdout","code":"missing_schema","path":null,"message":"先頭に schema イベントがありません","fix":"最初の行に {\"type\":\"schema\",\"version\":\"0.1\"} を出してください"}
+{"type":"output_warning","version":"0.1","line":2,"stream":"stdout","code":"missing_required","path":"/message","message":"status に必須の message がありません","fix":"\"message\" に文字列を追加してください"}
+{"type":"output_warning","version":"0.1","line":3,"stream":"stdout","code":"missing_required","path":"/id","message":"step に必須の id がありません","fix":"\"id\" に文字列を追加してください"}
+{"type":"output_warning","version":"0.1","line":4,"stream":"stdout","code":"plain_text","path":null,"message":"JSON ではない行があります","fix":"そのまま見せたいテキストは {\"type\":\"text\",\"text\":\"...\"} として出してください"}
+{"type":"output_warning","version":"0.1","line":5,"stream":"stdout","code":"invalid_enum","path":"/level","message":"level の値 \"ok\" は許されていません","fix":"level は info / success / warn / error / debug のいずれかにしてください"}
+{"type":"output_warning","version":"0.1","line":6,"stream":"stdout","code":"missing_required","path":"/cause","message":"summary に必須の cause がありません","fix":"\"cause\" に文字列を追加してください"}
+{"type":"output_warning","version":"0.1","line":6,"stream":"stdout","code":"missing_required","path":"/next_action","message":"summary に必須の next_action がありません","fix":"\"next_action\" に文字列を追加してください"}
+tympan: 出力に 7 件の形式の問題があります。詳しくは tympan validate で確認できます

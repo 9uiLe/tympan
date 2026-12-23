@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tympan.local/event-0.1.schema.json",
+  "title": "tympan event schema 0.1",
+  "oneOf": [
+    { "$ref": "#/$defs/schema" },
+    { "$ref": "#/$defs/status" },
+    { "$ref": "#/$defs/section" },
+    { "$ref": "#/$defs/step" },
+    { "$ref": "#/$defs/list" },
+    { "$ref": "#/$defs/table" },
+    { "$ref": "#/$defs/kv" },
+    { "$ref": "#/$defs/text" },
+    { "$ref": "#/$defs/error" },
+    { "$ref": "#/$defs/summary" }
+  ],
+  "$defs": {
+    "nonEmptyString": { "type": "string", "minLength": 1 },
+
+    "schema": {
+      "type": "object",
+      "required": ["type", "version"],
+      "properties": {
+        "type": { "const": "schema" },
+        "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+$" }
+      },
+      "additionalProperties": false
+    },
+
+    "status": {
+      "type": "object",
+      "required": ["type", "level", "message"],
+      "properties": {
+        "type": { "const": "status" },
+        "level": { "enum": ["info", "success", "warn", "error", "debug"] },
+        "message": { "$ref": "#/$defs/nonEmptyString" }
+      },
+      "additionalProperties": false
+    },
+
+    "section": {
+      "type": "object",
+      "required": ["type", "title"],
+      "properties": {
+        "type": { "const": "section" },
+        "title": { "$ref": "#/$defs/nonEmptyString" }
+      },
+      "additionalProperties": false
+    },
+
+    "step": {
+      "type": "object",
+      "required": ["type", "id", "state"],
+      "properties": {
+        "type": { "const": "step" },
+        "id": { "$ref": "#/$defs/nonEmptyString" },
+        "state": { "enum": ["start", "progress", "done"] },
+        "message": { "type": "string" },
+        "current": { "type": "number", "minimum": 0 },
+        "total": { "type": "number", "exclusiveMinimum": 0 },
+        "status": { "enum": ["success", "failed", "skipped"] },
+        "duration_ms": { "type": "integer", "minimum": 0 }
+      },
+      "if": { "properties": { "state": { "const": "done" } }, "required": ["state"] },
+      "then": { "required": ["status"] },
+      "additionalProperties": false
+    },
+
+    "list": {
+      "type": "object",
+      "required": ["type", "items"],
+      "properties": {
+        "type": { "const": "list" },
+        "items": { "type": "array", "items": { "type": "string" } },
+        "ordered": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+
+    "table": {
+      "type": "object",
+      "required": ["type", "columns", "rows"],
+      "properties": {
+        "type": { "const": "table" },
+        "columns": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "rows": {
+          "type": "array",
+          "items": { "type": "array", "items": { "type": "string" } }
+        }
+      },
+      "additionalProperties": false
+    },
+
+    "kv": {
+      "type": "object",
+      "required": ["type", "items"],
+      "properties": {
+        "type": { "const": "kv" },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["key", "value"],
+            "properties": {
+              "key": { "$ref": "#/$defs/nonEmptyString" },
+              "value": { "type": "string" }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+
+    "text": {
+      "type": "object",
+      "required": ["type", "text"],
+      "properties": {
+        "type": { "const": "text" },
+        "text": { "type": "string" },
+        "source": { "enum": ["stdout", "stderr"] }
+      },
+      "additionalProperties": false
+    },
+
+    "error": {
+      "type": "object",
+      "required": ["type", "message"],
+      "properties": {
+        "type": { "const": "error" },
+        "message": { "$ref": "#/$defs/nonEmptyString" },
+        "cause": { "type": "string" },
+        "next_action": { "type": "string" },
+        "location": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+
+    "summary": {
+      "type": "object",
+      "required": ["type", "status"],
+      "properties": {
+        "type": { "const": "summary" },
+        "status": { "enum": ["success", "failed"] },
+        "message": { "type": "string" },
+        "cause": { "$ref": "#/$defs/nonEmptyString" },
+        "next_action": { "$ref": "#/$defs/nonEmptyString" },
+        "counts": {
+          "type": "object",
+          "properties": {
+            "success": { "type": "integer", "minimum": 0 },
+            "failed": { "type": "integer", "minimum": 0 },
+            "skipped": { "type": "integer", "minimum": 0 }
+          },
+          "additionalProperties": false
+        }
+      },
+      "if": { "properties": { "status": { "const": "failed" } }, "required": ["status"] },
+      "then": { "required": ["cause", "next_action"] },
+      "additionalProperties": false
+    }
+  }
+}

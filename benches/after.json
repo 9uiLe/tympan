@@ -1,0 +1,35 @@
+{
+  "note": "Same-VM remeasurement of the pre-redesign release binary and the redesigned release binary.",
+  "large_lines": 99999,
+  "large_bytes": 6588781,
+  "before": {
+    "binary_size": 995024,
+    "help_highres_ms_median": 0.738,
+    "render_short_highres_ms_median": 0.725,
+    "help_rss_kb": 2776,
+    "render_large_ms_median": 124.03,
+    "render_large_lines_per_s": 806275,
+    "render_large_rss_kb": 2828,
+    "validate_large_ms_median": 49.42,
+    "validate_large_lines_per_s": 2023324,
+    "validate_large_rss_kb": 19184,
+    "direct_deps": 5,
+    "normal_crates_incl_tympan": 31,
+    "all_crates_incl_dev_and_tympan": 94
+  },
+  "after": {
+    "binary_size": 995360,
+    "help_highres_ms_median": 0.608,
+    "render_short_highres_ms_median": 0.638,
+    "help_rss_kb": 2660,
+    "render_large_ms_median": 86.83,
+    "render_large_lines_per_s": 1151708,
+    "render_large_rss_kb": 2884,
+    "validate_large_ms_median": 46.45,
+    "validate_large_lines_per_s": 2152619,
+    "validate_large_rss_kb": 2804,
+    "direct_deps": 5,
+    "normal_crates_incl_tympan": 25,
+    "all_crates_incl_dev_and_tympan": 88
+  }
+}

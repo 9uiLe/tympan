@@ -1,0 +1,2 @@
+tympan: validate には --exit-code が必要です。使い方: tympan validate --exit-code <終了コード> [ファイル]
+使い方: tympan --help

@@ -1,0 +1,22 @@
+tympan: 検証に失敗しました
+tympan: 違反 stdout 1行目: 先頭に schema イベントがありません
+    {"type":"section","title":"ビルド"}
+    修正: 最初の行に {"type":"schema","version":"0.1"} を出してください
+tympan: 違反 stdout 2行目: status に必須の message がありません
+    {"type":"status","level":"success"}
+    修正: "message" に文字列を追加してください
+tympan: 違反 stdout 3行目: step に必須の id がありません
+    {"type":"step","state":"start","message":"コンパイル中"}
+    修正: "id" に文字列を追加してください
+tympan: 違反 stdout 4行目: JSON ではない行があります
+    warning: deprecated option used
+    修正: そのまま見せたいテキストは {"type":"text","text":"..."} として出してください
+tympan: 違反 stdout 5行目: level の値 "ok" は許されていません
+    {"type":"status","level":"ok","message":"完了"}
+    修正: level は info / success / warn / error / debug のいずれかにしてください
+tympan: 違反 stdout 6行目: summary に必須の cause がありません
+    {"type":"summary","status":"failed","message":"失敗しました"}
+    修正: "cause" に文字列を追加してください
+tympan: 違反 stdout 6行目: summary に必須の next_action がありません
+    {"type":"summary","status":"failed","message":"失敗しました"}
+    修正: "next_action" に文字列を追加してください
