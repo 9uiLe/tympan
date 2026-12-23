@@ -4,6 +4,10 @@
 
 イベントの正式な形はスキーマ `0.1` です。先頭行は `{"type":"schema","version":"0.1"}`、末尾行は `summary` です。
 
+![rich モードで描画した成功時の出力](docs/assets/render-rich-success.png)
+
+失敗時と `NO_COLOR` の見え方は [docs/rendering.md](docs/rendering.md) にあります。
+
 ## ビルド
 
 ```sh

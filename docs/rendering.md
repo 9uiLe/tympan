@@ -2,6 +2,22 @@
 
 `tympan` がイベントを人向けに出すときの見た目。入力の形は [events.md](events.md)、モードの指定は [cli.md](cli.md) を参照する。
 
+## 出力例
+
+以下は release ビルドの `tympan` を擬似端末で動かし、その標準出力を描画したものです。
+
+カラーの rich 表示（成功）:
+
+![rich モードの成功出力](assets/render-rich-success.png)
+
+カラーの rich 表示（失敗）。`✗` の step、`エラー:`、失敗した `summary` が見える:
+
+![rich モードの失敗出力](assets/render-rich-failure.png)
+
+`NO_COLOR=1` の rich 表示。色と太字は外れ、記号と配置で読める:
+
+![NO_COLOR 時の rich 出力](assets/render-nocolor.png)
+
 ## 表示モード
 
 `--mode` を省略したときの選び方:
